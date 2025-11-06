@@ -1,0 +1,87 @@
+﻿<Window x:Class="SyncDemo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Синхронизация: Файл и База" Height="700" Width="1000">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Две задачи в одном окне" FontSize="18" FontWeight="Bold"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Задача 1: Файл -->
+            <GroupBox Grid.Column="0" Header="Задача 1 — Файл (SemaphoreSlim=3, RWLock)" Padding="10" Margin="0,0,8,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    
+                    <StackPanel Grid.Row="0" Orientation="Horizontal">
+                        <Button x:Name="StartFileWritesButton" Content="Запустить 5 записей" Click="StartFileWritesButton_Click"/>
+                        <Button x:Name="ClearFileButton" Content="Очистить файл (write lock)" Click="ClearFileButton_Click" Margin="8,0,0,0"/>
+                        <Button x:Name="ClearFileLogsButton" Content="Очистить логи" Click="ClearFileLogsButton_Click" Margin="8,0,0,0"/>
+                    </StackPanel>
+
+                    
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="Доступно:"/>
+                        <TextBlock x:Name="FileAvailableCountText" FontWeight="Bold" Margin="6,0,0,0"/>
+                        <TextBlock Text="Ожидают:" Margin="16,0,0,0"/>
+                        <TextBlock x:Name="FileWaitingCountText" FontWeight="Bold" Margin="6,0,0,0"/>
+                    </StackPanel>
+
+                   
+                    <ListBox Grid.Row="2" x:Name="FileLogList" Margin="0,8,0,0"/>
+
+                   
+                    <ProgressBar Grid.Row="3" x:Name="FileLoadProgress" Minimum="0" Maximum="3" Height="18" Margin="0,8,0,0"/>
+                </Grid>
+            </GroupBox>
+
+            <!-- Задача 2: База -->
+            <GroupBox Grid.Column="1" Header="Задача 2 — База (SemaphoreSlim=4, RWLock, Mutex)" Padding="10" Margin="8,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                   
+                    <StackPanel Grid.Row="0" Orientation="Horizontal">
+                        <Button x:Name="StartDbConnectionsButton" Content="Старт 5 подключений" Click="StartDbConnectionsButton_Click"/>
+                        <Button x:Name="ReadConfigButton" Content="Читать конфиг" Click="ReadConfigButton_Click" Margin="8,0,0,0"/>
+                        <Button x:Name="WriteConfigButton" Content="Записать конфиг" Click="WriteConfigButton_Click" Margin="8,0,0,0"/>
+                        <Button x:Name="ClearDbLogsButton" Content="Очистить логи" Click="ClearDbLogsButton_Click" Margin="8,0,0,0"/>
+                    </StackPanel>
+
+                    
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="Доступно:"/>
+                        <TextBlock x:Name="DbAvailableCountText" FontWeight="Bold" Margin="6,0,0,0"/>
+                        <TextBlock Text="Ожидают:" Margin="16,0,0,0"/>
+                        <TextBlock x:Name="DbWaitingCountText" FontWeight="Bold" Margin="6,0,0,0"/>
+                    </StackPanel>
+
+                   
+                    <ListBox Grid.Row="2" x:Name="DbLogList" Margin="0,8,0,0"/>
+
+                    
+                    <ProgressBar Grid.Row="3" x:Name="DbLoadProgress" Minimum="0" Maximum="4" Height="18" Margin="0,8,0,0"/>
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>
